@@ -22,7 +22,7 @@ def main():
     parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
     args = parser.parse_args()
 
-
+    user_prompt = args.user_prompt
     messages = [{"role": "user", "content": args.user_prompt}]
 
     response = client.chat.completions.create(
@@ -30,13 +30,16 @@ def main():
         messages=messages,
     )
 
-    if response.usage != None:
-        print("Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum.")
+    if response.usage == None:
+        raise ValueError("Issue with model response from openrouter")
+
+    if args.verbose:
+        print("User prompt: " + user_prompt)
         print("Prompt tokens: " + str(response.usage.prompt_tokens))
         print("Response tokens: " + str(response.usage.completion_tokens))
         print("Response: " + str(response.choices[0].message.content))
     else:
-        raise ValueError("Issue with model response from openrouter")
+        print("Response: " + str(response.choices[0].message.content))
 
 
 if __name__ == "__main__":
