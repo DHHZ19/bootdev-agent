@@ -1,6 +1,6 @@
-from functions import write_file
-
 import unittest
+
+from functions import write_file
 
 
 class TestTools(unittest.TestCase):
