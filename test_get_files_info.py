@@ -1,6 +1,6 @@
 import unittest
 
-from functions import *
+from functions.get_file_info import get_files_info
 
 
 class TestTools(unittest.TestCase):
