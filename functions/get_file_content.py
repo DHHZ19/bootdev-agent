@@ -1,5 +1,7 @@
 import os
 
+from openai.types.chat import ChatCompletionFunctionToolParam
+
 from config import MAX_CHARS
 
 
@@ -23,3 +25,26 @@ def get_file_content(working_directory: str, file_path: str) -> str:
             return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
     except OSError as e:
         return f'Error: {e}'
+
+
+schema_get_file_content: ChatCompletionFunctionToolParam = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Get file content",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "working_directory": {
+                    "type": "string",
+                    "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+                },
+                "file_path": {
+                    "type": "string",
+                    "description": "A directory or file name of the file to get the content from",
+                },
+            "required": ["file_path"]
+            },
+        },
+    },
+}

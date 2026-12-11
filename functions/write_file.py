@@ -1,5 +1,7 @@
 import os
 
+from openai.types.chat import ChatCompletionFunctionToolParam
+
 
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     try:
@@ -20,3 +22,30 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
             return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
     except OSError as e:
         return f'Error: {e}'
+
+
+schema_write_file: ChatCompletionFunctionToolParam = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Takes in a string content and replaces the content in the file with the string content",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "working_directory": {
+                    "type": "string",
+                    "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+                },
+                "file_path": {
+                    "type": "string",
+                    "description": "A directory or file name of the file to run",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "The string content to add to the file",
+                },
+            "required": ["file_path", "content"]
+            },
+        },
+    },
+}
