@@ -43,8 +43,8 @@ schema_get_file_content: ChatCompletionFunctionToolParam = {
                     "type": "string",
                     "description": "A directory or file name of the file to get the content from",
                 },
-            "required": ["file_path"]
             },
+            "required": ["file_path"]
         },
     },
 }

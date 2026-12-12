@@ -44,8 +44,8 @@ schema_write_file: ChatCompletionFunctionToolParam = {
                     "type": "string",
                     "description": "The string content to add to the file",
                 },
-            "required": ["file_path", "content"]
             },
+            "required": ["file_path", "content"]
         },
     },
 }

@@ -55,11 +55,11 @@ schema_run_python_file: ChatCompletionFunctionToolParam = {
                     "description": "A directory or file name of the file to execute",
                 },
                 "args": {
-                    "type": "list[str]",
+                    "type": "string",
                     "description": "arguments to pass when running the file",
                 },
-            "required": ["file_path", "args"]
             },
+            "required": ["file_path", "args"]
         },
     },
 }

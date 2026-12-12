@@ -25,7 +25,7 @@ def call_functions(tool_call, verbose: bool = True) -> dict:
 
     function_name = tool_call.function.name
     arguments = json.loads(tool_call.function.arguments or "{}")
-    arguments["working_directory"] = "./calculator"
+    arguments["working_directory"] = "calculator"
 
     if verbose:
         print(f" - Calling function: {function_name}({arguments})")
