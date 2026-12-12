@@ -31,7 +31,7 @@ schema_get_file_content: ChatCompletionFunctionToolParam = {
     "type": "function",
     "function": {
         "name": "get_file_content",
-        "description": "Get file content",
+        "description": "Reads and returns the file content of the file",
         "parameters": {
             "type": "object",
             "properties": {

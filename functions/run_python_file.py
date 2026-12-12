@@ -24,7 +24,7 @@ def run_python_file(
         if args:
             command.extend(args)
         try:
-            output = subprocess.run(command, cwd=allowed_working_directory, check=True, capture_output=True,text=True, timeout=30, stderr=True, stdout=True)
+            output = subprocess.run(command, cwd=allowed_working_directory, check=True, capture_output=True,text=True, timeout=30)
             res = ''
             if output.returncode != 0:
                 res += f'Process exited with code {output.returncode} \n'
@@ -42,7 +42,7 @@ schema_run_python_file: ChatCompletionFunctionToolParam = {
     "type": "function",
     "function": {
         "name": "run_python_file",
-        "description": "Runs the file, (must be a python file)",
+        "description": "executes the file, (must be a python file)",
         "parameters": {
             "type": "object",
             "properties": {
@@ -52,9 +52,13 @@ schema_run_python_file: ChatCompletionFunctionToolParam = {
                 },
                 "file_path": {
                     "type": "string",
-                    "description": "A directory or file name of the file to run",
+                    "description": "A directory or file name of the file to execute",
                 },
-            "required": ["file_path"]
+                "args": {
+                    "type": "list[str]",
+                    "description": "arguments to pass when running the file",
+                },
+            "required": ["file_path", "args"]
             },
         },
     },
